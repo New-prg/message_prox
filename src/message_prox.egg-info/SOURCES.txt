@@ -1,0 +1,12 @@
+README.md
+pyproject.toml
+src/message_prox/__init__.py
+src/message_prox/cli.py
+src/message_prox/config.py
+src/message_prox/telegram_client.py
+src/message_prox.egg-info/PKG-INFO
+src/message_prox.egg-info/SOURCES.txt
+src/message_prox.egg-info/dependency_links.txt
+src/message_prox.egg-info/entry_points.txt
+src/message_prox.egg-info/requires.txt
+src/message_prox.egg-info/top_level.txt

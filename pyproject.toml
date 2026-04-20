@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "message-prox"
+version = "0.1.0"
+description = "Simple Telegram CLI for user auth and unread messages"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "telethon>=1.41,<2",
+  "typer>=0.12,<1",
+]
+
+[project.scripts]
+message-prox = "message_prox.cli:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]

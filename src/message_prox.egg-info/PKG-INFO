@@ -1,0 +1,66 @@
+Metadata-Version: 2.4
+Name: message-prox
+Version: 0.1.0
+Summary: Simple Telegram CLI for user auth and unread messages
+Requires-Python: >=3.11
+Description-Content-Type: text/markdown
+Requires-Dist: telethon<2,>=1.41
+Requires-Dist: typer<1,>=0.12
+
+# message-prox
+
+Простой CLI-клиент Telegram на Python для пользовательской авторизации и просмотра непрочитанных сообщений.
+
+## Что умеет
+
+- логиниться как обычный пользователь Telegram
+- сохранять локальную сессию Telethon
+- выводить список непрочитанных сообщений с полным текстом
+- не вызывать явное подтверждение прочтения через API
+- по умолчанию хранить сессию в стабильном пути `~/.local/state/message-prox/user.session`
+
+## Подготовка
+
+Нужны `api_id` и `api_hash` с `https://my.telegram.org`.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -e .
+export TG_API_ID=123456
+export TG_API_HASH=your_api_hash
+```
+
+Опционально можно задать путь к файлу сессии:
+
+```bash
+export TG_SESSION_PATH=.telegram/user
+```
+
+Если `TG_SESSION_PATH` не задан, используется `~/.local/state/message-prox/user`.
+
+## Использование
+
+Авторизация:
+
+```bash
+message-prox login
+```
+
+Просмотр непрочитанных сообщений:
+
+```bash
+message-prox unread
+```
+
+Ограничить число чатов и сообщений на чат:
+
+```bash
+message-prox unread --limit-dialogs 10 --limit-messages 20
+```
+
+## Важное замечание
+
+CLI не вызывает `send_read_acknowledge` и не отправляет отдельную команду на пометку сообщений как прочитанных. При этом фактическое поведение Telegram-клиентов зависит и от серверной логики Telegram, поэтому это решение построено на принципе «ничего не подтверждать явно со стороны CLI».
+
+Команда `unread` старается выводить именно входящие непрочитанные сообщения: она использует серверную границу `read_inbox_max_id`, не включает исходящие сообщения пользователя и ограничивает чтение истории, чтобы не проваливаться в полный лог чата.
